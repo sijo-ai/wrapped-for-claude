@@ -1,4 +1,4 @@
-// Claude Wrapped — renderer v6. A small printed almanac of your year: one typeface, flat inks, your own words.
+// Wrapped for Claude — renderer v6. A small printed almanac of your year: one typeface, flat inks, your own words.
 (function (G) {
   const W = 1080, H = 1920, M = 96;
   const C = { pampas: "#F0EEE6", ink: "#1F1E1D", clay: "#D97757", rust: "#B4553A", sky: "#8DB0D4", olive: "#9AAE7E", butter: "#EBCB8B", mute: "rgba(31,30,29,.62)", muteL: "rgba(240,238,230,.62)" };
@@ -81,7 +81,7 @@
     const seg = (W - 64 - (n - 1) * 6) / n;
     ctx.fillStyle = fg;
     for (let k = 0; k < n; k++) { const x = 32 + k * (seg + 6); ctx.globalAlpha = .25; ctx.fillRect(x, 40, seg, 4); ctx.globalAlpha = 1; if (k < i) ctx.fillRect(x, 40, seg, 4); if (k === i) ctx.fillRect(x, 40, seg * clamp(prog), 4); }
-    const px = ctx.getImageData(300, 300, 1, 1).data, onClay = px[0] > 150 && px[1] < 140 && px[2] < 110; spark(48, 94, 17, onClay ? C.ink : C.clay); text("Claude Wrapped", 76, 104, font(30, 600), fg); text("2026", W - 32, 104, font(30, 400), fg, { align: "right", a: .6 });
+    const px = ctx.getImageData(300, 300, 1, 1).data, onClay = px[0] > 150 && px[1] < 140 && px[2] < 110; spark(48, 94, 17, onClay ? C.ink : C.clay); text("Wrapped for Claude", 76, 104, font(30, 600), fg); text("2026", W - 32, 104, font(30, 400), fg, { align: "right", a: .6 });
   }
 
   // One layout for every page, taken from the closing page:
@@ -245,7 +245,7 @@
       st.forEach(([v, l], i) => { const x = X + i * cw, d = 1.6 + i * .12;
         text(v, x, 1440, font(fit(v, 80, 600, cw - 24), 600), C.ink, { a: show(t, d) });
         text(l, x, 1505, hand(32), C.rust, { a: show(t, d + .1) }); });
-      text("Claude Wrapped", W / 2, 1730, font(30, 600), C.mute, { a: show(t, 2.2), align: "center" });
+      text("Wrapped for Claude", W / 2, 1730, font(30, 600), C.mute, { a: show(t, 2.2), align: "center" });
     } });
     // close
     L.push({ dur: 3.8, fg: C.pampas, draw(t) {
@@ -253,7 +253,7 @@
       text(`That was your ${S.year}.`, M, 760, font(fit(`That was your ${S.year}.`, 110, 500, W - 2 * M), 500), C.pampas, { a: show(t, .3, .5) });
       text(`See you in ${S.year + 1}.`, M, 900, font(fit(`See you in ${S.year + 1}.`, 110, 600, W - 2 * M), 600), C.clay, { a: show(t, .9, .5) });
       rule(M, 1380, W - 2 * M, "rgba(240,238,230,.25)", eo((t - 1.4) / .6));
-      text("Make your own Claude Wrapped.", M, 1480, font(52, 500), C.pampas, { a: show(t, 1.6) });
+      text("Make your own Wrapped for Claude.", M, 1480, font(52, 500), C.pampas, { a: show(t, 1.6) });
       text("Link in bio.", M, 1556, font(52, 400), C.pampas, { a: show(t, 1.9) * .75 });
     } });
     return L;

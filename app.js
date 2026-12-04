@@ -1,4 +1,4 @@
-// Claude Wrapped — page logic: load data, play stories, export video / share card.
+// Wrapped for Claude — page logic: load data, play stories, export video / share card.
 (async function () {
   const R = window.WrappedRender, Core = window.WrappedCore, $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.search);
@@ -70,9 +70,9 @@
   addEventListener("keydown", e => { if (!$("player").classList.contains("on")) return; if (e.key === "ArrowRight") jump(1); if (e.key === "ArrowLeft") jump(-1); if (e.key === "Escape") $("closeP").click(); if (e.key === " ") { playing = !playing; e.preventDefault(); } });
 
   $("dlCard").onclick = () => { const L = TL.list, s = L.find(x => x.summary); const oc = document.createElement("canvas"); oc.width = R.W; oc.height = R.H; R.drawAt(oc.getContext("2d"), s.start + s.dur - .01, TL, 0);
-    oc.toBlob(b => save(b, "claude-wrapped-2026.png"), "image/png"); };
+    oc.toBlob(b => save(b, "wrapped-for-claude-2026.png"), "image/png"); };
   async function save(blob, name) {
-    try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "My Claude Wrapped" }); return; } } catch (e) { if (e && e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    try { const f = new File([blob], name, { type: blob.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: "My Wrapped for Claude" }); return; } } catch (e) { if (e && e.name === "AbortError") return; } const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 
   $("dlVid").onclick = async () => {
     const types = ["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm"]; const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
@@ -82,7 +82,7 @@
     const done = new Promise(r => (rec.onstop = r)); const wasLive = TL.interactive; TL.interactive = false; $("dlVid").disabled = true; rec.start(250);
     const t0 = performance.now(); let f = 0;
     await new Promise(res => { (function step() { const t = (performance.now() - t0) / 1000; if (t >= TL.total) return res(); R.drawAt(ox, t, TL, f++); $("rec").textContent = `Recording ${Math.floor(t)}s / ${Math.round(TL.total)}s — keep this tab open`; requestAnimationFrame(step); })(); });
-    rec.stop(); await done; TL.interactive = wasLive; const ext = mime.includes("mp4") ? "mp4" : "webm"; save(new Blob(chunks, { type: mime.split(";")[0] }), `claude-wrapped-2026.${ext}`);
+    rec.stop(); await done; TL.interactive = wasLive; const ext = mime.includes("mp4") ? "mp4" : "webm"; save(new Blob(chunks, { type: mime.split(";")[0] }), `wrapped-for-claude-2026.${ext}`);
     $("rec").textContent = ext === "mp4" ? "Done. Tap Save Video to keep it, or share straight to your Story." : "Saved as .webm. Instagram prefers .mp4, so convert it or use Safari."; $("dlVid").disabled = false;
   };
   if (params.has("demo")) open(window.DEMO);
