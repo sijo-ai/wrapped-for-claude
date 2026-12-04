@@ -52,6 +52,7 @@
       const items = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean); const out = [];
       run((async () => { for (const it of items) await walkEntry(it, out); return fromCodeFiles(out); })()); };
   });
+  $("copyPath").onclick = async () => { try { await navigator.clipboard.writeText("~/.claude/projects"); $("copyPath").textContent = "Copied"; setTimeout(() => ($("copyPath").textContent = "Copy"), 1500); } catch {} };
   $("demoBtn").onclick = () => open(window.DEMO);
 
   // ---- player ----
