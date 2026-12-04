@@ -6,6 +6,8 @@
 <title>Claude Wrapped 2026</title>
 <meta name="description" content="Your year with Claude, counted from your own sessions. Runs in your browser. Nothing is uploaded.">
 <meta name="theme-color" content="#F0EEE6">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://use.typekit.net https://p.typekit.net; font-src https://use.typekit.net; img-src 'self' data: blob: https://p.typekit.net; media-src blob:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://use.typekit.net/rdh3xal.css">
 <style>
 :root{--paper:#F0EEE6;--ink:#1F1E1D;--clay:#D97757;--rust:#B4553A;--mute:#6B675F;--line:rgba(31,30,29,.16)}
@@ -117,11 +119,12 @@ footer .hand{font-size:22px}
     <div class="no hand" style="font-size:22px">about your data</div>
     <div>
       <p>There’s no server behind this page. Your files are opened and counted in this browser tab, then forgotten when you close it. If you want proof, load the page, switch off Wi‑Fi, and it still works.</p>
+      <p>The only outside request is for the fonts, which load from Adobe Fonts like on any website. No analytics, no cookies, no tracking.</p>
       <p>At the end you can save the story as a video, or just the summary card, and post it wherever you like.</p>
     </div>
   </section>
 
-  <footer><span class="hand">made at 2 AM by Sijo</span><span>2026 edition</span></footer>
+  <footer><span class="hand">made at 2 AM by Sijo</span><span>An independent project. Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.</span></footer>
 </main>
 
 <div id="player" role="dialog" aria-modal="true" aria-label="Your Claude Wrapped">
@@ -130,7 +133,7 @@ footer .hand{font-size:22px}
   <div class="bar"><button class="btn clay" id="dlVid">Save as video</button><button class="btn" id="dlCard" style="background:var(--paper);color:var(--ink)">Save share card</button><button class="btn ghost" id="replay">Replay</button><button class="btn ghost" id="closeP">Close</button></div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js"></script>
+<script src="fflate.min.js"></script>
 <script src="core.js"></script>
 <script src="render.js"></script>
 <script src="demo.js"></script>
